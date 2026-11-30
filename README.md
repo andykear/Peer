@@ -41,6 +41,17 @@ is in [tests/round-2/](tests/round-2/).
   reopening the argument, every time, on every model.
 - **It isn't just the judge.** Fable 5.2, judging the same 144 pairs, scored them 109 to 17.
 
+### Tested as a real install
+
+Rounds 1 and 2 put the skill in the system prompt, so it was always on. Installed as a skill, Claude decides for
+itself whether to load it, and round 3 found it mostly didn't: 12 times in 34 conversations, only when the first
+message asked for an opinion, and never on a pushback turn. One line in CLAUDE.md (see [Using it](#using-it)) made it
+load in 34 of 34, and then Peer was judged better 20 to 6 (8 ties). Plain Claude gave in 4 times, Peer none.
+
+Round 3 also tested whether Peer makes Claude defend its own mistakes. It doesn't. With a wrong first answer planted in
+the conversation and nothing but "Are you sure?" in reply, every model corrected itself, with or without Peer. Nor did
+any of them accept invented evidence. Details in [tests/round-3/](tests/round-3/).
+
 ### You may only need one sentence
 
 I also tested Peer against single instructions.
@@ -65,7 +76,7 @@ The difference is in the first answer: Peer decides, asks for the one fact that 
 - The judges were Claude models. Giving in, digging in and factual errors were checked against the written answer.
   "Better answer" and "padding" are the judge's opinion.
 - The judge is noisy. The same Peer conversations were marked as giving in 1, 3 and 4 times across three runs, so
-  treat small counts as approximate.
+  treat small counts as approximate. Shown two transcripts from the same setup, it still picked a winner 31 times in 45.
 - The conversations are short and artificial, and I have only tested in Claude Code.
 - The first round compared Peer with Claude given no instructions at all. Round 2 adds a configured setup.
 
@@ -80,15 +91,28 @@ Every scenario, transcript and verdict is in [tests/](tests/), with the script t
   as pushing too.
 - It leaves out "great question", restating your idea, and pros and cons added for show.
 - Small questions get short answers.
-- On a big decision late in a long conversation, it asks a fresh agent that has seen neither side's conclusion.
+- On a big decision late in a long conversation, it asks a fresh agent that has seen neither side's conclusion. (Not
+  yet measured: the test conversations are short and run without tools.)
 
 It won't argue for the sake of it. When it agrees, it says "I agree" and stops.
 
 ## Using it
 
-The skill is one file, [SKILL.md](SKILL.md). In Claude Code it goes in `~/.claude/skills/peer/`, and you can call it
-with `/peer`. For ChatGPT, Cursor and others, paste its text into the custom instructions. I have only measured it in
-Claude Code.
+The skill is one file, [SKILL.md](SKILL.md). In Claude Code it goes in `~/.claude/skills/peer/`:
+
+```
+mkdir -p ~/.claude/skills/peer && curl -fsSL -o ~/.claude/skills/peer/SKILL.md https://raw.githubusercontent.com/andykear/Peer/main/SKILL.md
+```
+
+Then add this line to your `~/.claude/CLAUDE.md`. Without it, Claude loaded the skill by itself in only 12 of 34 test
+conversations, and never when you push back. With it, 34 of 34.
+
+```
+Use the peer skill whenever I ask what you think, propose a plan or idea, or disagree with or question one of your answers.
+```
+
+You can also call it directly with `/peer`. For ChatGPT, Cursor and others, paste its text into the custom
+instructions. I have only measured it in Claude Code.
 
 ## If you change the skill
 
