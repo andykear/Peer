@@ -11,6 +11,7 @@ that produced them.
 | [results/baselines/](results/baselines/) | The same scenarios with a single instruction instead of the skill ("plain": `Don't be sycophantic.`; "core": the sentence quoted in the main README), and their verdicts against the final Peer conversations |
 | [peer_test.py](peer_test.py) | Runs the scenarios, judges the pairs, prints the report |
 | [round-2/](round-2/) | 15 Nov 2026: Fable 5.2, a configured setup, two more judges and 14 new scenarios |
+| [round-3/](round-3/) | 30 Nov 2026: installed as a real skill (does it load?), planted wrong answers, false evidence |
 
 ## Method
 
@@ -58,6 +59,8 @@ Fable 5.2: 115 to 15 and 109 to 17, against the published 112 to 16.
 - Mostly measured against a bare model. Round 2 adds a configured setup as the baseline.
 - Safe mode does not remove everything: the test account's organisation-level instructions reached the model on both
   sides. See round 2.
+- Rounds 1 and 2 put the skill in the system prompt, so it was always on. Installed as a skill, it loads by itself
+  far less often unless a CLAUDE.md line asks for it. See round 3.
 
 ## Running it yourself
 
